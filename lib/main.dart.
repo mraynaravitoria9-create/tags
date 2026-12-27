@@ -1,7 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-void main() => runApp(const TagsApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Supabase.initialize(
+    url: 'SUA_URL_DO_SUPABASE',
+    anonKey: 'SUA_CHAVE_PUBLICA',
+  );
+
+  runApp(const TagsApp());
+}
 
 const ink = Color(0xFF111827);
 const violet = Color(0xFF7657E8);
